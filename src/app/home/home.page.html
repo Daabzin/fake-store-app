@@ -1,0 +1,42 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Shop All Incluse</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  @if (loading) {
+    <div class="center">
+      <ion-spinner></ion-spinner>
+      <p>Carregando produtos...</p>
+    </div>
+  }
+
+  @if (!loading && error) {
+    <div class="center">
+      <ion-text color="danger">{{ error }}</ion-text>
+    </div>
+  }
+
+  @if (!loading && !error) {
+    <div class="container">
+      <div class="row g-4">
+        @for (p of products; track p.id) {
+          <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+            <div class="card card-product h-100 shadow-sm">
+              <img [src]="p.image" alt="{{ p.title }}" class="card-img-top img-fluid product-img" />
+              <div class="card-body d-flex flex-column">
+                <h5 class="card-title flex-grow-1">{{ p.title | truncate:45 }}</h5>
+                <p class="card-category text-muted mb-2">{{ p.category | uppercase }}</p>
+                <h6 class="card-price text-primary mb-3">$ {{ p.price }}</h6>
+                <ion-button expand="block" color="primary" (click)="openDetails(p.id)">
+                  Ver Detalhes
+                </ion-button>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</ion-content>

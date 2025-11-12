@@ -1,0 +1,38 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalhes do Produto</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  @if (loading) {
+    <div class="center">
+      <ion-spinner></ion-spinner>
+      <p>Carregando...</p>
+    </div>
+  }
+
+  @if (!loading && error) {
+    <div class="center">
+      <ion-text color="danger">{{ error }}</ion-text>
+    </div>
+  }
+
+  @if (!loading && product) {
+    <div class="container">
+      <div class="card mx-auto shadow-lg card-details">
+        <img [src]="product.image" alt="{{product.title}}" class="card-img-top img-fluid details-img" />
+        <div class="card-body">
+          <h4 class="card-title mb-3">{{ product.title }}</h4>
+          <p class="card-text text-muted mb-3">{{ product.description }}</p>
+          <p><strong>Preço:</strong> ${{ product.price }}</p>
+          <p><strong>Avaliação:</strong> {{ product.rating.rate }} ({{ product.rating.count }} votos)</p>
+          <ion-button expand="block" color="primary">Comprar</ion-button>
+        </div>
+      </div>
+    </div>
+  }
+</ion-content>
